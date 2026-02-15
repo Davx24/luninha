@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz do Nosso Amor 💖</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fff0f5; color: #333; margin: 0; text-align: center; padding: 20px;}
+    header { background: #ffb6c1; padding: 30px; font-size: 2em; color: #fff; margin-bottom: 20px;}
+    .question { margin: 30px 0; font-size: 1.2em; }
+    .answers button { 
+      display: block; 
+      margin: 10px auto; 
+      padding: 10px 20px; 
+      background: #ff69b4; 
+      color: white; 
+      border: none; 
+      border-radius: 10px; 
+      cursor: pointer; 
+      width: 200px;
+      transition: 0.3s;
+    }
+    .answers button:hover { background: #ff1493; }
+    .result { font-size: 1.5em; font-weight: bold; margin-top: 20px; color: #ff1493; }
+    .next-btn {
+      display: none;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #ff1493;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .next-btn:hover { background: #ff69b4; }
+  </style>
+</head>
+<body>
+  <header>Quiz do Nosso Amor 💖</header>
+
+  <div id="quiz-container">
+    <!-- O quiz vai aparecer aqui -->
+  </div>
+
+  <script>
+    // Espera o DOM carregar
+    window.onload = function() {
+      const quiz = [
+        {
+          question: "Quem é o mais chato?",
+          answers: [
+            { text: "Luna", correct: true },
+            { text: "David", correct: false }
+          ]
+        },
+        {
+          question: "Quem ama mais?",
+          answers: [
+            { text: "Luna", correct: false },
+            { text: "David", correct: true }
+          ]
+        },
+        {
+          question: "Quem disse 'Eu te amo' primeiro?", // Pergunta 5
+          answers: [
+            { text: "Luna", correct: false },
+            { text: "David", correct: true }
+          ]
+        },
+        {
+          question: "Quem é mais ciumento(a)?", // Pergunta 8
+          answers: [
+            { text: "Luna", correct: false },
+            { text: "David", correct: false },
+            { text: "Ambos", correct: true }
+          ]
+        }
+      ];
+
+      let currentQuestion = 0;
+      let score = 0;
+      const quizContainer = document.getElementById('quiz-container');
+
+      function showQuestion() {
+        quizContainer.innerHTML = '';
+
+        if (currentQuestion >= quiz.length) {
+          quizContainer.innerHTML = `<div class="result">Fim do quiz! Pontuação: ${score} / ${quiz.length} ❤</div>`;
+          return;
+        }
+
+        const q = quiz[currentQuestion];
+
+        const questionEl = document.createElement('div');
+        questionEl.className = 'question';
+        questionEl.textContent = q.question;
+        quizContainer.appendChild(questionEl);
+
+        const answersDiv = document.createElement('div');
+        answersDiv.className = 'answers';
+
+        q.answers.forEach(a => {
+          const btn = document.createElement('button');
+          btn.textContent = a.text;
+          btn.onclick = function() { selectAnswer(btn, a.correct); };
+          answersDiv.appendChild(btn);
+        });
+
+        quizContainer.appendChild(answersDiv);
+
+        const resultDiv = document.createElement('div');
+        resultDiv.className = 'result';
+        resultDiv.id = 'result';
+        quizContainer.appendChild(resultDiv);
+
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'next-btn';
+        nextBtn.textContent = 'Próxima pergunta ➡️';
+        nextBtn.onclick = function() {
+          currentQuestion++;
+          showQuestion();
+        };
+        quizContainer.appendChild(nextBtn);
+      }
+
+      function selectAnswer(button, correct) {
+        const buttons = button.parentElement.querySelectorAll('button');
+        buttons.forEach(b => b.disabled = true);
+        document.getElementById('result').textContent = correct ? '✅ Correto!' : '❌ Errado!';
+        if (correct) score++;
+        document.querySelector('.next-btn').style.display = 'inline-block';
+      }
+
+      // Inicia o quiz
+      showQuestion();
+    }
+  </script>
+</body>
+</html>
